@@ -1,7 +1,11 @@
 REM   Script: População tabelas
 REM   inserindo dados
 
-INSERT INTO Construtora (codigo, nome, telefone, nome_fantasia) VALUES (1, 'Seu Nome', '123456789', 'Construtora XYZ');
+INSERT INTO Construtora (codigo, nome, telefone, nome_fantasia) VALUES (1, 'Construtora Alfa', NULL, 'Alfa Incorporações');
+
+INSERT INTO TelefoneConstrutora VALUES (1, '1111-1111');
+
+INSERT INTO TelefoneConstrutora VALUES (1, '2222-2222');
 
 INSERT INTO Obra (codigo, nome, logradouro, numero, complemento, construtora_codigo) VALUES (1, 'Obra 1', 'Rua A', '123', 'Apto 1', 1);
 

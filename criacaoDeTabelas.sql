@@ -9,15 +9,6 @@ CREATE TABLE Construtora (
     nome_fantasia VARCHAR2(100)  -- Nome fantasia da construtora.
 );
 
--- Criação da tabela Trabalhador, que armazena os dados dos trabalhadores.
-CREATE TABLE Trabalhador (
-    cpf VARCHAR2(11) PRIMARY KEY,  -- CPF do trabalhador, utilizado como chave primária.
-    nome VARCHAR2(100),  -- Nome do trabalhador.
-    salario NUMBER,  -- Salário do trabalhador.
-    obra_codigo NUMBER,  -- Código da obra em que o trabalhador está alocado.
-    FOREIGN KEY (obra_codigo) REFERENCES Obra(codigo)  -- Chave estrangeira referenciando a tabela Obra.
-);
-
 -- Criação da tabela Obra, que armazena os dados das obras.
 CREATE TABLE Obra (
     codigo NUMBER PRIMARY KEY,  -- Código único identificador da obra.
@@ -29,10 +20,19 @@ CREATE TABLE Obra (
     FOREIGN KEY (construtora_codigo) REFERENCES Construtora(codigo)  -- Chave estrangeira referenciando a tabela Construtora.
 );
 
--- Criação da tabela Telefones, que aparentemente não está bem estruturada, pois não há uma relação clara com as outras tabelas.
-CREATE TABLE Telefones (
-    telefone NUMBER(10),  -- Número de telefone.
-    construtora VARCHAR2(2)  -- Código que parece representar uma construtora, mas o tamanho é inadequado.
+-- Criação da tabela Trabalhador, que armazena os dados dos trabalhadores.
+CREATE TABLE Trabalhador (
+    cpf VARCHAR2(11) PRIMARY KEY,  -- CPF do trabalhador, utilizado como chave primária.
+    nome VARCHAR2(100),  -- Nome do trabalhador.
+    salario NUMBER,  -- Salário do trabalhador.
+    obra_codigo NUMBER,  -- Código da obra em que o trabalhador está alocado.
+    FOREIGN KEY (obra_codigo) REFERENCES Obra(codigo)  -- Chave estrangeira referenciando a tabela Obra.
+);
+
+-- Criação da tabela Categoria, que armazena as categorias de equipamentos.
+CREATE TABLE Categoria (
+    codigo NUMBER PRIMARY KEY,  -- Código único identificador da categoria.
+    descricao VARCHAR2(100)  -- Descrição da categoria do equipamento.
 );
 
 -- Criação da tabela Equipamento, que armazena os dados dos equipamentos usados nas obras.
@@ -44,12 +44,6 @@ CREATE TABLE Equipamento (
     FOREIGN KEY (categoria_codigo) REFERENCES Categoria(codigo)  -- Chave estrangeira referenciando a tabela Categoria.
 );
 
--- Criação da tabela Categoria, que armazena as categorias de equipamentos.
-CREATE TABLE Categoria (
-    codigo NUMBER PRIMARY KEY,  -- Código único identificador da categoria.
-    descricao VARCHAR2(100)  -- Descrição da categoria do equipamento.
-);
-
 -- Criação da tabela AlocacaoEquipamento, que armazena a alocação dos equipamentos em obras, incluindo o período de uso.
 CREATE TABLE AlocacaoEquipamento (
     obra_codigo NUMBER,  -- Código da obra onde o equipamento foi alocado.
@@ -59,4 +53,11 @@ CREATE TABLE AlocacaoEquipamento (
     PRIMARY KEY (obra_codigo, equipamento_codigo, data_inicio),  -- Chave primária composta pelos códigos da obra, do equipamento e a data de início.
     FOREIGN KEY (obra_codigo) REFERENCES Obra(codigo),  -- Chave estrangeira referenciando a tabela Obra.
     FOREIGN KEY (equipamento_codigo) REFERENCES Equipamento(codigo)  -- Chave estrangeira referenciando a tabela Equipamento.
+);
+
+-- Criação da tabela TelefoneConstrutora, que armazena os números de telefone das construtoras.
+CREATE TABLE TelefoneConstrutora (
+    construtora_codigo NUMBER, -- Código da construtora ao qual o telefone pertence.
+    telefone VARCHAR2(15), -- Número de telefone da construtora.
+    FOREIGN KEY (construtora_codigo) REFERENCES Construtora(codigo) -- Chave estrangeira referenciando a tabela Construtora.
 );

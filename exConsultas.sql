@@ -28,8 +28,10 @@ JOIN
 WHERE 
     a.obra_codigo = 1;
 
--- 4. Listar todas as construtoras e seus respectivos telefones
-SELECT 
-    nome, telefone 
-FROM 
-    Construtora;
+-- 4. Listar construtoras e TODOS seus telefones
+SELECT
+    c.nome, t.telefone
+FROM
+    Construtora c
+JOIN
+    TelefoneConstrutora t ON c.codigo = t.construtora_codigo;
