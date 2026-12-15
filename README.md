@@ -1,5 +1,7 @@
 # Projeto de Banco de Dados de Obras e Construtoras
 
+> 🎓 **Projeto acadêmico**
+
 ## Descrição do Projeto
 Este projeto cria e gerencia um banco de dados para armazenar informações sobre **construtoras**, **obras**, **trabalhadores** e **equipamentos** utilizados na construção civil. O sistema permite controlar relacionamentos entre essas entidades e realizar consultas complexas para gestão eficiente de recursos no setor.
 
@@ -70,7 +72,7 @@ WHERE a.obra_codigo = 1;
 ├── criacaoDeTabelas.sql    # Script de criação das tabelas
 ├── populacaoDeTabelas.sql  # Script para popular tabelas
 ├── exConsultas.sql         # Exemplos de consultas SQL
-└── package.json            # Exemplo de dados em formato JSON
+└── exemplo-documento.json  # Exemplo de dados em formato JSON
 ```
 
 ### Detalhamento dos Arquivos:
@@ -96,7 +98,7 @@ WHERE a.obra_codigo = 1;
 3. **`exConsultas.sql`**  
    Contém 4 consultas de exemplo para extração de informações
 
-4. **`package.json`**  
+4. **`exemplo-documento.json`**  
    Exemplo de estrutura de dados em formato JSON (não executável)
 
 ## Suporte
